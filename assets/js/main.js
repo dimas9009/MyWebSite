@@ -3,32 +3,10 @@
 // =============================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    initExperience();
     initSeasonalEffects();
     initCertsCarousel();
-    initJobsCounter();
-    initAvailabilityStatus();
     initScrollAnimations();
 });
-
-// -------------------------------------------------------------
-// Experience counter
-// Years elapsed since career start - updates automatically each year
-// -------------------------------------------------------------
-
-function yearsOfExperience() {
-    return new Date().getFullYear() - 2012;
-}
-
-function initExperience() {
-    const years = yearsOfExperience();
-
-    document.getElementById('years-exp').textContent = `${years}+ years exp.`;
-
-    // Keep meta description in sync (Googlebot executes JS)
-    document.querySelector('meta[name="description"]').content =
-        `Dmitrii Bakun — Senior C# / .NET Developer based in Rotterdam. ${years}+ years of experience, AWS certified.`;
-}
 
 // -------------------------------------------------------------
 // Seasonal effects
@@ -166,32 +144,8 @@ function initScrollAnimations() {
 }
 
 // -------------------------------------------------------------
-// Availability status — reads status.txt from root
-// First line "true" → show badge; commented out (// or #) → hide
-// -------------------------------------------------------------
-
-async function initAvailabilityStatus() {
-    try {
-        const res  = await fetch('status.txt');
-        const text = await res.text();
-        const firstLine = text.split('\n')[0].trim();
-        const isAvailable = firstLine === 'true';
-        if (isAvailable) {
-            document.querySelector('.status-badge').classList.add('visible');
-        }
-    } catch {
-        // File missing or network error — badge stays hidden
-    }
-}
-
-// -------------------------------------------------------------
 // Experience section - show/hide extra jobs
 // -------------------------------------------------------------
-
-function initJobsCounter() {
-    const count = document.querySelectorAll('.extra-job').length;
-    document.querySelector('.history-btn-text').textContent = `${count} more positions`;
-}
 
 function toggleMoreCerts(btn) {
     const extras = document.querySelectorAll('.extra-cert');

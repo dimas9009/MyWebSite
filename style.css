@@ -107,7 +107,7 @@ body {
     position: relative;
     width: 300px;
     flex-shrink: 0;
-    background-image: url('assets/Main_photo.png');
+    background-image: url('assets/Main_photo.webp');
     background-size: cover;
     background-position: center top;
 }
@@ -183,10 +183,6 @@ body {
 }
 
 .status-badge {
-    display: none;
-}
-
-.status-badge.visible {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -458,6 +454,19 @@ h2 {
     letter-spacing: 1px;
     color: #ccc;
     margin-bottom: 10px;
+}
+
+/* Доступно скринридерам и парсерам, невидимо визуально */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* Hidden by default — revealed by JS toggles */
