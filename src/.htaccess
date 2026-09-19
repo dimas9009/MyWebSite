@@ -54,11 +54,23 @@ AddDefaultCharset utf-8
 # For a static page with no forms this is hygiene rather than defence.
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
-    Header set Referrer-Policy "strict-origin-when-cross-origin"
 
-    # HSTS is NOT set here — turn it on in Cloudflare instead
-    # (SSL/TLS -> Edge Certificates). Once issued it cannot be revoked
-    # before its max-age expires, so enable it deliberately.
+    # internet.nl flags strict-origin-when-cross-origin; nothing here needs
+    # to leak a referrer at all.
+    Header set Referrer-Policy "no-referrer"
+
+    # The page is never meant to be framed.
+    Header always set X-Frame-Options "DENY"
+
+    # One year, as required for a pass. No includeSubDomains on purpose:
+    # www.yana.bakun.net is not covered by the certificate yet, and this
+    # would turn that into a hard failure for anyone who visited here first.
+    Header always set Strict-Transport-Security "max-age=31536000"
+
+    # No inline script or style anywhere, so nothing needs 'unsafe-inline'.
+    # gc.zgo.at serves the analytics script; the counter itself is sent to
+    # the goatcounter subdomain.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://dimas9009.goatcounter.com; connect-src 'self' https://dimas9009.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>
 
 

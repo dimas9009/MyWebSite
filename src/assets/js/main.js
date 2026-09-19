@@ -6,7 +6,22 @@ document.addEventListener('DOMContentLoaded', () => {
     initSeasonalEffects();
     initCertsCarousel();
     initScrollAnimations();
+    initToggles();
 });
+
+// -------------------------------------------------------------
+// Toggle buttons
+// Wired up here rather than with inline onclick= so the page can ship
+// a Content-Security-Policy without 'unsafe-inline'.
+// -------------------------------------------------------------
+
+function initToggles() {
+    const certs = document.querySelector('.see-more-btn');
+    if (certs) certs.addEventListener('click', () => toggleMoreCerts(certs));
+
+    const jobs = document.querySelector('.history-btn');
+    if (jobs) jobs.addEventListener('click', () => toggleMoreJobs(jobs));
+}
 
 // -------------------------------------------------------------
 // Seasonal effects
