@@ -304,6 +304,11 @@ h2 {
 .certs-row a {
     flex-shrink: 0;
     transition: transform 0.2s, opacity 0.2s;
+    /* Якорь для .sr-only внутри. Без него абсолютный спан считает своим
+       контейнером .main-container, встаёт по статической позиции далеко
+       справа в прокрученной ленте и отдаёт переполнение .content —
+       внизу появляется горизонтальный скроллбар. */
+    position: relative;
 }
 
 .certs-row a:hover {
