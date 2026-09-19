@@ -1,43 +1,39 @@
-# bakun.net — конфигурация Apache
-# Всё, что здесь есть, проверено против живого сервера.
-# ВАЖНО: ошибка в любой директиве роняет ВЕСЬ сайт в 500.
-# Добавляй блоками и после каждого проверяй, что страница открывается.
+# bakun.net — Apache configuration
+# Everything here was checked against the live server.
+# WARNING: one bad directive takes the WHOLE site down with a 500, and the
+# failure is silent until you load a page. Add it in blocks and check after
+# each one. If something breaks, rename this file to _htaccess and the site
+# comes straight back.
 
 
-# ─────────────────────────────────────────────────────────────────
-# 1. MIME для WebP
-# ─────────────────────────────────────────────────────────────────
-# Apache знает image/webp только в свежих сборках mime.types.
-# На старом шаред-хостинге картинка уедет как application/octet-stream:
-# браузер её покажет (он сниффит), но Cloudflare такой ответ
-# кэширует хуже и не оптимизирует.
+# -----------------------------------------------------------------
+# 1. WebP MIME type
+# -----------------------------------------------------------------
+# Only recent mime.types tables know image/webp. On older shared hosting
+# the photo is served as application/octet-stream instead.
 AddType image/webp .webp
 
 
-# ─────────────────────────────────────────────────────────────────
-# 2. Кодировка
-# ─────────────────────────────────────────────────────────────────
-# Сервер отдаёт "Content-Type: text/html" вообще без charset.
-# <meta charset> в файле есть, и браузеры справляются, но парсеры,
-# которые верят заголовку, получают cp1252 и ломают тире и ё.
-# Действует только на text/html и text/plain.
+# -----------------------------------------------------------------
+# 2. Character set
+# -----------------------------------------------------------------
+# The server returned "Content-Type: text/html" with no charset at all.
+# Parsers that trust the header over <meta> then mangle dashes and
+# non-ASCII text. Applies to text/html and text/plain only.
 AddDefaultCharset utf-8
 
 
-# ─────────────────────────────────────────────────────────────────
-# 3. Кэширование
-# ─────────────────────────────────────────────────────────────────
-# Сейчас на всё стоит max-age=14400 (4 часа), включая картинки.
-# Эти заголовки читает и Cloudflare — от них зависит, как долго
-# файл живёт на эдже и как часто дёргают твой хостинг.
+# -----------------------------------------------------------------
+# 3. Caching
+# -----------------------------------------------------------------
+# Everything used to be max-age=14400 (4 hours). Cloudflare reads these
+# headers too, so they decide how long a file lives on the edge.
 #
-# ОСТОРОЖНО: имена файлов у нас без хешей. Если поставить css/js
-# длинный срок, после правки стилей посетители будут видеть старую
-# версию до истечения срока. Поэтому картинкам — долго, коду — коротко.
+# CAREFUL: filenames carry no content hash. A long cache on the CSS means
+# visitors keep the old styles until it expires. Images get long, code short.
 <IfModule mod_expires.c>
     ExpiresActive On
 
-    # Картинки меняются только вместе с именем файла
     ExpiresByType image/webp      "access plus 30 days"
     ExpiresByType image/jpeg      "access plus 30 days"
     ExpiresByType image/png       "access plus 30 days"
@@ -45,68 +41,62 @@ AddDefaultCharset utf-8
 
     ExpiresByType application/pdf "access plus 7 days"
 
-    # Правятся руками — держим короткий срок
     ExpiresByType text/css        "access plus 2 hours"
     ExpiresByType text/javascript "access plus 2 hours"
 
-    # HTML не кэшируем: Cloudflare его и так не кэширует (DYNAMIC)
     ExpiresByType text/html       "access plus 0 seconds"
 </IfModule>
 
 
-# ─────────────────────────────────────────────────────────────────
-# 4. Заголовки безопасности
-# ─────────────────────────────────────────────────────────────────
-# Для статической визитки без форм это скорее гигиена, чем защита.
+# -----------------------------------------------------------------
+# 4. Security headers
+# -----------------------------------------------------------------
+# For a static page with no forms this is hygiene rather than defence.
 <IfModule mod_headers.c>
-    # Не угадывать тип файла вопреки Content-Type
     Header set X-Content-Type-Options "nosniff"
-
-    # Не светить полный URL при переходе на внешние сайты
     Header set Referrer-Policy "strict-origin-when-cross-origin"
 
-    # HSTS здесь НЕ ставим — его включают в Cloudflare (SSL/TLS → Edge
-    # Certificates → HSTS). Выданный однажды заголовок нельзя отозвать
-    # раньше своего max-age, поэтому включать его надо осознанно.
+    # HSTS is NOT set here — turn it on in Cloudflare instead
+    # (SSL/TLS -> Edge Certificates). Once issued it cannot be revoked
+    # before its max-age expires, so enable it deliberately.
 </IfModule>
 
 
-# ─────────────────────────────────────────────────────────────────
-# 5. Страницы ошибок
-# ─────────────────────────────────────────────────────────────────
-# Пути обязательно от корня сайта, со слешем. Если написать без слеша
-# ("404.html"), Apache сочтёт это внешним редиректом и отдаст 302
-# вместо 404 — поисковики начнут считать несуществующие страницы живыми.
+# -----------------------------------------------------------------
+# 5. Error pages
+# -----------------------------------------------------------------
+# Paths must start with a slash. Without it ("404.html") Apache treats the
+# value as an external redirect and answers 302 instead of 404 — search
+# engines then treat missing pages as real ones.
 #
-# Страницы самодостаточные: стили внутри, ссылок на style.css нет.
-# Так сделано намеренно - ErrorDocument отдаётся по исходному адресу,
-# и относительный путь со страницы /assets/foo/bar искал бы
-# /assets/foo/style.css.
+# The pages are self-contained: styles inlined, no link to the stylesheet.
+# ErrorDocument is served under the ORIGINAL request URL, so a relative
+# path from /assets/foo/bar would resolve to /assets/foo/style.css.
 #
-# Оговорка про 500: если сайт падает из-за ошибки в самом .htaccess,
-# эта директива тоже не сработает и Apache покажет свою страницу.
+# Note on 500: if the site is down because of a mistake in this very file,
+# this directive does not run either and Apache shows its own page.
 ErrorDocument 401 /401.html
 ErrorDocument 403 /403.html
 ErrorDocument 404 /404.html
 ErrorDocument 500 /500.html
 
 
-# ─────────────────────────────────────────────────────────────────
-# ЧЕГО ЗДЕСЬ СОЗНАТЕЛЬНО НЕТ
-# ─────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------
+# DELIBERATELY NOT HERE
+# -----------------------------------------------------------------
 #
-# Редирект http -> https.
-#   Его уже делает Cloudflare. Если добавить его здесь, а в Cloudflare
-#   режим SSL стоит Flexible, получится бесконечная петля: Cloudflare
-#   идёт к origin по http, origin гонит на https, и так по кругу.
+# An http -> https redirect.
+#   Cloudflare already does it. Adding it here while Cloudflare's SSL mode
+#   is Flexible creates an endless loop: Cloudflare reaches the origin over
+#   http, the origin redirects to https, and round it goes.
 #
 # Options -Indexes.
-#   Листинг каталогов и так закрыт (/assets/ отдаёт 403). Зато многие
-#   хостинги запрещают директиву Options в .htaccess, и тогда весь
-#   сайт встаёт с ошибкой 500.
+#   Directory listing is already off (/assets/ returns 403). Meanwhile many
+#   hosts forbid the Options directive in .htaccess, and the whole site
+#   then fails with a 500.
 #
 # mod_deflate / gzip.
-#   Cloudflare уже жмёт ответы в brotli. Дублировать бессмысленно.
+#   Cloudflare already serves brotli.
 #
 # DirectoryIndex.
-#   Главная у нас index.htm, и сервер её и так находит.
+#   The home page is index.htm; the server finds it on its own.

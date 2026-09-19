@@ -304,10 +304,10 @@ h2 {
 .certs-row a {
     flex-shrink: 0;
     transition: transform 0.2s, opacity 0.2s;
-    /* Якорь для .sr-only внутри. Без него абсолютный спан считает своим
-       контейнером .main-container, встаёт по статической позиции далеко
-       справа в прокрученной ленте и отдаёт переполнение .content —
-       внизу появляется горизонтальный скроллбар. */
+    /* Containing block for the .sr-only span inside. Without it the
+       absolutely positioned span resolves against .main-container, lands at
+       its static position far to the right inside the scrolled carousel and
+       hands that overflow to .content, which grows a horizontal scrollbar. */
     position: relative;
 }
 
@@ -461,7 +461,7 @@ h2 {
     margin-bottom: 10px;
 }
 
-/* Доступно скринридерам и парсерам, невидимо визуально */
+/* Reachable by screen readers and text extractors, invisible on screen */
 .sr-only {
     position: absolute;
     width: 1px;
