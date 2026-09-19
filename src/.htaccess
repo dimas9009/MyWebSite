@@ -82,6 +82,28 @@ ErrorDocument 500 /500.html
 
 
 # -----------------------------------------------------------------
+# 6. Compression
+# -----------------------------------------------------------------
+# Cloudflare used to brotli-compress every response, so this was left out
+# on purpose. It is not in front of the site any more, and without these
+# filters the page goes out uncompressed: 23 KB instead of about 4 KB.
+#
+# Images, video and PDF are left alone — they are already compressed and
+# running them through gzip only burns CPU.
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css \
+        text/javascript application/javascript application/json \
+        image/svg+xml application/xml application/rss+xml
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css \
+        text/javascript application/javascript application/json \
+        image/svg+xml application/xml application/rss+xml
+</IfModule>
+
+
+# -----------------------------------------------------------------
 # DELIBERATELY NOT HERE
 # -----------------------------------------------------------------
 #
@@ -94,9 +116,6 @@ ErrorDocument 500 /500.html
 #   Directory listing is already off (/assets/ returns 403). Meanwhile many
 #   hosts forbid the Options directive in .htaccess, and the whole site
 #   then fails with a 500.
-#
-# mod_deflate / gzip.
-#   Cloudflare already serves brotli.
 #
 # DirectoryIndex.
 #   The home page is index.htm; the server finds it on its own.
