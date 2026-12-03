@@ -45,11 +45,58 @@ function initSeasonalEffects() {
     }
 }
 
+// Hats are pinned to a point on the photo, not to the panel. The photo is a
+// background with `background-size: cover`, so how it is cropped depends on
+// the panel's height (and on the layout on phones). Fixed px offsets drift
+// off the cat whenever the content next to it changes.
+//
+// photo: natural size of assets/Main_photo.webp - update if the photo changes
+// spot:  where the brim centre sits on the photo (photo px), brim width
+//        (photo px) and tilt (deg, negative = counter-clockwise)
+// svg:   brim centre and brim width inside the hat's SVG, as fractions of
+//        its viewBox, plus the viewBox aspect (height / width)
+const HAT_PHOTO = { w: 600, h: 801 };
+const HATS = {
+    '.santa-hat': {
+        spot: { x: 240, y: 196, width: 138, rotate: -22 },
+        svg:  { cx: 100 / 210, cy: 140 / 175, brim: 150 / 210, aspect: 175 / 210 }
+    },
+    '.party-hat': {
+        spot: { x: 240, y: 196, width: 120, rotate: -22 },
+        svg:  { cx: 80 / 160, cy: 170 / 200, brim: 120 / 160, aspect: 200 / 160 }
+    }
+};
+
 function showHat(selector) {
     const wrapper = document.querySelector(selector);
     const img = wrapper.querySelector('img[data-src]');
     if (img) img.src = img.dataset.src;
     wrapper.style.display = 'block';
+
+    const panel = wrapper.closest('.photo-panel');
+    const place = () => placeHat(wrapper, panel, HATS[selector]);
+    place();
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(panel);
+    else window.addEventListener('resize', place);
+}
+
+function placeHat(hat, panel, { spot, svg }) {
+    const W = panel.clientWidth;
+    const H = panel.clientHeight;
+    // Same maths the browser uses for `cover` + background-position in %
+    const scale = Math.max(W / HAT_PHOTO.w, H / HAT_PHOTO.h);
+    const [px, py] = getComputedStyle(panel).backgroundPosition
+        .split(' ').map(v => (parseFloat(v) || 0) / 100);
+    const offsetX = (W - HAT_PHOTO.w * scale) * px;
+    const offsetY = (H - HAT_PHOTO.h * scale) * py;
+
+    const width  = spot.width * scale / svg.brim;
+    const height = width * svg.aspect;
+    hat.style.width  = `${width}px`;
+    hat.style.left   = `${offsetX + spot.x * scale - svg.cx * width}px`;
+    hat.style.top    = `${offsetY + spot.y * scale - svg.cy * height}px`;
+    hat.style.transformOrigin = `${svg.cx * 100}% ${svg.cy * 100}%`;
+    hat.style.transform = `rotate(${spot.rotate}deg)`;
 }
 
 function startSnow() {
@@ -176,10 +223,11 @@ function toggleMoreJobs(btn) {
 
     extras.forEach(el => el.style.display = opening ? 'block' : 'none');
     hint.style.display = opening ? 'block' : 'none';
+    btn.closest('.timeline').classList.toggle('expanded', opening);
 
     btn.querySelector('.history-btn-text').textContent = opening
         ? 'collapse'
-        : `${extras.length} more positions`;
+        : `Details & ${extras.length} more positions`;
     btn.querySelector('.history-btn-arrow').textContent = opening ? '↑' : '↓';
     btn.classList.toggle('open', opening);
 }

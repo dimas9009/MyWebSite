@@ -37,7 +37,7 @@
 
     <link rel="preload" as="image" href="assets/Main_photo.webp">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261203">
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -187,8 +187,8 @@
         <!-- Photo panel -->
         <div class="photo-panel">
             <!-- Seasonal hats — shown via JS on specific dates -->
-            <div class="party-hat"><img src="data:," data-src="assets/svg/party-hat.svg" alt=""></div>
-            <div class="santa-hat"><img src="data:," data-src="assets/svg/santa-hat.svg" alt=""></div>
+            <div class="party-hat"><img src="data:," data-src="assets/svg/party-hat.svg?v=classic" alt=""></div>
+            <div class="santa-hat"><img src="data:," data-src="assets/svg/santa-hat.svg?v=knit" alt=""></div>
         </div>
 
         <!-- Main content -->
@@ -348,14 +348,23 @@
                         </div>
                         <div class="job-role">Senior Software Engineer</div>
                         <div class="job-desc">AI integration in Siemens products · Low-code platform (Mendix) · C#, React/CEF, Playwright</div>
+                        <ul class="job-points">
+                            <li><strong>AI integration.</strong> Led the initial integration of AI capabilities into the Mendix platform, validating model responses early with Playwright and custom test suites.</li>
+                            <li><strong>Hybrid architecture.</strong> Bridged WPF desktop components with a React web UI via CEF, with C# application-side logic and data sync.</li>
+                            <li><strong>Quality.</strong> Built up NUnit and end-to-end test coverage, shortening bug-fix cycles.</li>
+                        </ul>
                     </div>
                     <div class="job">
                         <div class="job-header">
                             <strong>Akvelon / Microsoft (contract)</strong>
                             <span class="date">2021</span>
                         </div>
-                        <div class="job-role">C# Developer</div>
+                        <div class="job-role">Senior Software Engineer</div>
                         <div class="job-desc">Azure deployment automation · C#, Azure Functions, PowerShell</div>
+                        <ul class="job-points">
+                            <li><strong>Deployment automation.</strong> CI/CD pipelines and tooling in Azure DevOps and PowerShell for Microsoft product teams.</li>
+                            <li><strong>Serverless.</strong> Azure Functions in .NET/C# for resource management and infrastructure provisioning.</li>
+                        </ul>
                     </div>
 
                     <!-- Hidden jobs - revealed by toggle button -->
@@ -366,6 +375,10 @@
                         </div>
                         <div class="job-role">C# Backend Developer</div>
                         <div class="job-desc">Government API integration · .NET Core, C#</div>
+                        <ul class="job-points">
+                            <li><strong>Microservice.</strong> API-only service integrating with the national Track &amp; Trace labeling system.</li>
+                            <li><strong>Performance.</strong> Tuned for high-concurrency traffic during retail peak periods.</li>
+                        </ul>
                     </div>
                     <div class="job extra-job">
                         <div class="job-header">
@@ -374,6 +387,11 @@
                         </div>
                         <div class="job-role">Full Stack Developer</div>
                         <div class="job-desc">Payment gateway platform · C#, Angular, TypeScript, MS SQL</div>
+                        <ul class="job-points">
+                            <li><strong>Modernization.</strong> Migrated the Policy One insurance system from Silverlight to Angular.</li>
+                            <li><strong>FinTech.</strong> Payment gateway components for insurance premiums; logic on a 450+ table schema.</li>
+                            <li><strong>Delivery.</strong> Tests in NUnit, Jasmine and Selenium; CI/CD on TeamCity and Octopus Deploy.</li>
+                        </ul>
                     </div>
                     <div class="job extra-job">
                         <div class="job-header">
@@ -382,6 +400,10 @@
                         </div>
                         <div class="job-role">C# Developer</div>
                         <div class="job-desc">Enterprise ERP &amp; document management · WPF, WCF, .NET</div>
+                        <ul class="job-points">
+                            <li><strong>ERP.</strong> Modular system for Polypore (Asahi Kasei Group): document flow, production, warehouse; Dynamics AX integration.</li>
+                            <li><strong>Factory floor.</strong> Client-server app for Intermec barcode scanners for real-time inventory tracking.</li>
+                        </ul>
                     </div>
                     <div class="job extra-job">
                         <div class="job-header">
@@ -390,6 +412,10 @@
                         </div>
                         <div class="job-role">C# Developer</div>
                         <div class="job-desc">Accounting software modules · .NET, Windows Forms</div>
+                        <ul class="job-points">
+                            <li><strong>ERP.</strong> Accounting and reporting modules for Pro-Bau/S, an ERP suite for the German construction industry.</li>
+                            <li><strong>UI.</strong> Desktop interfaces in Windows Forms and DevExpress.</li>
+                        </ul>
                     </div>
 
                     <!-- Shown alongside hidden jobs -->
@@ -399,7 +425,7 @@
 
                     <div class="timeline-more">
                         <button class="history-btn" type="button">
-                            <span class="history-btn-text">4 more positions</span>
+                            <span class="history-btn-text">Details &amp; 4 more positions</span>
                             <span class="history-btn-arrow">↓</span>
                         </button>
                     </div>
@@ -410,6 +436,6 @@
         </main>
     </div>
 
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=20261203"></script>
 </body>
 </html>

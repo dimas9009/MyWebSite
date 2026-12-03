@@ -1,8 +1,47 @@
-<svg viewBox="-12 -12 124 132" xmlns="http://www.w3.org/2000/svg">
-    <!-- Hat body -->
-    <polygon points="50,0 10,90 90,90" fill="#cc0000"/>
-    <!-- White trim -->
-    <rect x="5" y="82" width="90" height="18" rx="9" fill="white"/>
-    <!-- Pompom -->
-    <circle cx="50" cy="6" r="10" fill="white"/>
+<svg viewBox="0 0 210 175" xmlns="http://www.w3.org/2000/svg">
+    <!-- Anchor for positioning: brim centre = (100,140), brim width = 150 -->
+    <defs>
+        <pattern id="knit" width="9" height="8" patternUnits="userSpaceOnUse">
+            <path d="M0,0 L4.5,6 L9,0" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="rib" width="7" height="30" patternUnits="userSpaceOnUse">
+            <rect width="3" height="30" fill="#000" opacity=".09"/>
+        </pattern>
+        <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+            <stop offset=".6" stop-color="#000" stop-opacity="0"/>
+            <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+        </linearGradient>
+        <filter id="soft" x="-20%" y="-50%" width="140%" height="200%">
+            <feGaussianBlur stdDeviation="4"/>
+        </filter>
+        <clipPath id="body">
+            <path d="M30,136 C34,92 58,52 98,36 C124,25 160,22 182,40 C196,52 199,76 193,98
+                     C186,82 176,68 160,63 C166,88 170,112 172,136 Z"/>
+        </clipPath>
+    </defs>
+    <ellipse cx="100" cy="152" rx="72" ry="7" fill="#000" opacity=".18" filter="url(#soft)"/>
+    <g clip-path="url(#body)">
+        <rect x="0" y="0" width="210" height="175" fill="#b8202b"/>
+        <!-- Cream zigzag band, a nod to the cat's sweater -->
+        <path d="M20,96 L35,84 L50,96 L65,84 L80,96 L95,84 L110,96 L125,84 L140,96 L155,84 L170,96 L185,84 L200,96
+                 L200,106 L185,94 L170,106 L155,94 L140,106 L125,94 L110,106 L95,94 L80,106 L65,94 L50,106 L35,94 L20,106 Z"
+              fill="#efe4cf"/>
+        <circle cx="70" cy="70" r="3.5" fill="#efe4cf"/><circle cx="110" cy="52" r="3.5" fill="#efe4cf"/>
+        <circle cx="140" cy="68" r="3.5" fill="#efe4cf"/><circle cx="172" cy="46" r="3" fill="#efe4cf"/>
+        <rect x="0" y="0" width="210" height="175" fill="url(#knit)"/>
+        <rect x="0" y="0" width="210" height="175" fill="url(#shade)"/>
+    </g>
+    <!-- Ribbed cuff -->
+    <rect x="22" y="120" width="158" height="32" rx="10" fill="#efe4cf"/>
+    <rect x="22" y="120" width="158" height="32" rx="10" fill="url(#rib)"/>
+    <rect x="22" y="120" width="158" height="32" rx="10" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1.5"/>
+    <!-- Yarn pompom -->
+    <g transform="translate(194,104)">
+        <circle r="16" fill="#efe4cf"/>
+        <g stroke="#cdbb9b" stroke-width="2" stroke-linecap="round">
+            <path d="M0,-14 V-5"/><path d="M10,-10 L4,-3"/><path d="M14,0 H5"/><path d="M10,10 L4,3"/>
+            <path d="M0,14 V5"/><path d="M-10,10 L-4,3"/><path d="M-14,0 H-5"/><path d="M-10,-10 L-4,-3"/>
+        </g>
+    </g>
 </svg>

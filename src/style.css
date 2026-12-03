@@ -36,7 +36,10 @@ body {
 .main-container {
     display: flex;
     width: 960px;
-    max-height: 85vh;
+    /* Fixed height, not max-height: otherwise the card grows when the work
+       history is expanded, the page jumps and the cover photo is re-cropped.
+       Longer content scrolls inside .content instead. */
+    height: min(85vh, 824px);
     background-color: #fff;
     box-shadow: 0 4px 32px rgba(0, 0, 0, 0.12);
     border-radius: 12px;
@@ -48,11 +51,8 @@ body {
 .party-hat {
     display: none;
     position: absolute;
-    top: 45px;
-    left: 0px;
-    width: 130px;
+    /* position, size and tilt are set by placeHat() in main.js */
     pointer-events: none;
-    transform: rotate(-25deg);
     filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
     z-index: 10;
 }
@@ -73,11 +73,8 @@ body {
 .santa-hat {
     display: none;
     position: absolute;
-    top: 45px;
-    left: 0px;
-    width: 130px;
+    /* position, size and tilt are set by placeHat() in main.js */
     pointer-events: none;
-    transform: rotate(-25deg);
     z-index: 10;
 }
 
@@ -117,6 +114,9 @@ body {
     flex: 1;
     padding: 20px 36px 40px;
     overflow-y: auto;
+    /* Reserve the scrollbar's room up front so the text doesn't shift
+       sideways when it appears */
+    scrollbar-gutter: stable;
 }
 
 /* Scrollbar styling */
@@ -539,6 +539,35 @@ h2 {
     color: #999;
 }
 
+/* Achievements under each job, taken from LinkedIn. Hidden in the compact
+   view so the card fits without scrolling; shown together with the older
+   jobs when the history is expanded, and always on paper. */
+.job-points {
+    display: none;
+    margin: 6px 0 0;
+    padding-left: 16px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #666;
+}
+
+.timeline.expanded .job-points {
+    display: block;
+}
+
+.job-points li + li {
+    margin-top: 3px;
+}
+
+.job-points li::marker {
+    color: #00c853;
+}
+
+.job-points strong {
+    color: #444;
+    font-weight: 600;
+}
+
 /* ── Mobile ── */
 @media (max-width: 700px) {
     body {
@@ -550,6 +579,7 @@ h2 {
     .main-container {
         flex-direction: column;
         width: 100%;
+        height: auto;
         max-height: none;
         border-radius: 0;
         box-shadow: none;
@@ -560,15 +590,6 @@ h2 {
         width: 100%;
         height: 260px;
         background-position: center 15%;
-    }
-
-    /* Hats: reposition for banner layout */
-    .santa-hat,
-    .party-hat {
-        top: auto;
-        bottom: 20px;
-        left: 12px;
-        width: 90px;
     }
 
     .content {
@@ -614,6 +635,7 @@ h2 {
     .main-container {
         display: block;
         width: 100%;
+        height: auto;
         max-height: none;
         box-shadow: none;
         border-radius: 0;
@@ -630,14 +652,17 @@ h2 {
     /* Reveal all hidden content */
     .extra-cert,
     .extra-job,
-    .linkedin-hint { display: block !important; }
+    .linkedin-hint,
+    .job-points { display: block !important; }
 
     /* Hide interactive controls */
     .action-row,
     .see-more-btn,
     .timeline-more,
     .santa-hat,
-    .party-hat { display: none !important; }
+    .party-hat,
+    .snowflake,
+    .confetti { display: none !important; }
 
     /* No animations on paper */
     .about,

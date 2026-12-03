@@ -85,5 +85,10 @@ npx serve .
 
 ## Deploying
 
+`style.css`, `main.js` and the hat SVGs are linked with a `?v=` suffix in
+`src/index.htm`. Bump it when the file changes, otherwise returning visitors
+keep the cached copy (CSS/JS 2 hours, SVG 30 days, see `.htaccess`).
+
+
 Upload **the contents of `src/`** into the site root. `.htaccess` starts with
 a dot, so switch on hidden files in the FTP client or it will be skipped.
